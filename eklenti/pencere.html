@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><title>AI Censor</title>
+<style>
+:root { color-scheme: light dark; --z: light-dark(#fff, #111214); --y: light-dark(#111214, #f4f4f5); --s: light-dark(#55585e, #a1a4ab); --c: light-dark(#e4e5e7, #33353a); --k: light-dark(#f4f4f5, #1c1e22); }
+* { box-sizing: border-box; }
+html { overflow-x: hidden; }
+body { width: 380px; margin: 0; padding: 16px; background: var(--z); color: var(--y); font: 14px/20px system-ui; }
+header { display: flex; align-items: center; gap: 10px; }
+header img { border-radius: 6px; box-shadow: 0 0 0 1px var(--c); }
+h1 { flex: 1; margin: 0; font-size: 16px; }
+#ozet { margin: 12px 0 2px; font-size: 18px; line-height: 24px; font-weight: 600; }
+#hiz { margin: 0; color: var(--s); font-size: 13px; line-height: 18px; } #ozet, #hiz, dd { font-variant-numeric: tabular-nums; }
+.bas { margin-top: 4px; }
+.sekme { display: flex; gap: 4px; margin-top: 14px; padding: 4px; background: var(--k); border-radius: 10px; }
+.sekme button { flex: 1; border: 0; background: none; color: var(--s); padding: 6px 4px; font-size: 13px; font-weight: 600; border-radius: 7px; }
+.sekme [aria-selected=true] { background: var(--z); color: var(--y); box-shadow: 0 0 0 1px var(--c); }
+#bos { margin: 12px 0; color: var(--s); font-size: 13px; }
+.bas button, .oge button { border: 0; background: none; padding: 4px 0; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+ul { list-style: none; margin: 8px 0 0; padding: 0; max-height: 236px; overflow-y: auto; padding-right: 20px; margin-right: -12px; }
+.oge { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid var(--c); }
+.oge > img, .oge > span { flex: none; width: 96px; height: 54px; border-radius: 6px; object-fit: cover; background: var(--k); }
+.oge div { min-width: 0; flex: 1; }
+.oge a { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; color: inherit; font-size: 13px; line-height: 17px; font-weight: 600; text-decoration: none; }
+.oge a:hover { text-decoration: underline; } .oge p { display: flex; justify-content: space-between; align-items: center; margin: 0; color: var(--s); font-size: 12px; }
+details { margin-top: 12px; border-top: 1px solid var(--c); } summary { padding: 12px 0; font-weight: 600; cursor: pointer; }
+label { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0 0 8px; } dd { margin: 0; font-weight: 600; text-align: right; }
+select, button { font: inherit; color: inherit; background: var(--z); border: 1px solid var(--c); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.genis { width: 100%; margin-top: 8px; font-weight: 600; }
+input { width: 18px; height: 18px; accent-color: var(--y); } :focus-visible { outline: 2px solid var(--y); outline-offset: 2px; }
+small { display: block; margin-top: 12px; color: var(--s); font-size: 12px; line-height: 16px; } [hidden] { display: none !important; }
+</style>
+<header><img src="simge/128.png" width="28" height="28" alt=""><h1>AI Censor</h1><input type="checkbox" id="acik" aria-label="Eklenti açık"></header>
+<p id="ozet"></p><p id="hiz"></p>
+<section id="bolum">
+  <div class="sekme" role="tablist"><button role="tab" data-s="sil"></button><button role="tab" data-s="isaret"></button><button role="tab" data-s="gecmis"></button></div>
+  <ul id="liste"></ul>
+  <p id="bos" hidden></p>
+  <div class="bas"><button id="goster"></button></div>
+</section>
+<details><summary>Performans</summary><dl id="olcum"></dl></details>
+<details><summary>Ayarlar</summary>
+  <label>Tamamen yapay zeka <select id="kesin"></select></label>
+  <label>Yapay zeka etiketli <select id="kismen"></select></label>
+  <label>Etiketsiz, şüpheli <select id="supheli"></select></label>
+  <button class="genis" id="kanal" hidden></button>
+  <button class="genis" id="site" hidden></button>
+  <small>Yapımcının hesapları (Bay Tilki, Mr. Fox) her zaman izinlidir.</small>
+  <small>Ayar değişince sayfa yenilenir. Ayarlar ve sonuçlar yalnız bu tarayıcıda durur.</small>
+</details>
+<script src="pencere.js"></script></html>

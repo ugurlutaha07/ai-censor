@@ -1,0 +1,24 @@
+html:not([data-yz-goster]) [data-yz="sil"] { display: none !important; }
+html[data-yz-goster] [data-yz="sil"] { outline: 3px solid #111214 !important; outline-offset: -3px; }
+[data-yz="bekle"] { opacity: .08 !important; pointer-events: none !important; }
+[data-yz="isaret"]:has(> .yz-rozet) { position: relative !important; }
+.yz-rozet, .yz-serit, .yz-perde { font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important; letter-spacing: normal !important; }
+.yz-rozet {
+  position: absolute !important; top: 8px; left: 8px; z-index: 2147483000; width: max-content !important; height: auto !important;
+  padding: 4px 8px !important; border-radius: 6px; background: #111214; color: #fff; box-shadow: 0 0 0 1px rgb(255 255 255 / .35); font-size: 12px !important;
+  font-weight: 600 !important; line-height: 16px !important; pointer-events: none;
+}
+.yz-serit {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 2147483600; display: flex; align-items: center; gap: 16px;
+  max-width: min(560px, calc(100vw - 32px)); padding: 12px 16px; border-radius: 12px; background: #111214; color: #f4f4f5;
+  font-size: 14px; line-height: 20px; box-shadow: 0 8px 30px rgb(0 0 0 / .35);
+}
+.yz-serit button { border: 0; background: none; color: #fff; font: 600 14px system-ui; cursor: pointer; }
+.yz-perde { position: fixed; inset: 0; z-index: 2147483600; display: grid; place-items: center; background: #111214; color: #f4f4f5; }
+.yz-perde > div { max-width: 460px; padding: 24px; text-align: center; }
+.yz-perde strong { display: block; margin-bottom: 24px; font-size: 14px; line-height: 20px; }
+.yz-perde h2 { margin: 0 0 8px; font-size: 24px; line-height: 32px; font-weight: 650; color: inherit; text-wrap: balance; }
+.yz-perde p { margin: 0 0 24px; font-size: 15px; line-height: 22px; color: #c5c7cc; }
+.yz-perde button { margin: 4px; padding: 10px 16px; border: 1px solid #4a4d54; border-radius: 8px; background: none; color: inherit; font: 600 14px system-ui; cursor: pointer; }
+.yz-perde button.ana { background: #f4f4f5; border-color: #f4f4f5; color: #111214; }
+.yz-perde button:focus-visible, .yz-serit button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

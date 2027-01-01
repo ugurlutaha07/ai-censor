@@ -1,0 +1,83 @@
+{
+  "manifest_version": 3,
+  "name": "AI Censor",
+  "version": "1.4.1",
+  "description": "Yapay zeka ile üretilmiş video ve görselleri siler, emin olmadığında uyarır. Her şey bilgisayarında çalışır.",
+  "icons": {
+    "16": "simge/16.png",
+    "48": "simge/48.png",
+    "128": "simge/128.png"
+  },
+  "action": {
+    "default_popup": "pencere.html",
+    "default_title": "AI Censor"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "arka.js",
+    "scripts": [
+      "arka.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*",
+        "https://www.youtube-nocookie.com/*"
+      ],
+      "js": [
+        "ortak.js",
+        "youtube.js"
+      ],
+      "css": [
+        "stil.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "exclude_matches": [
+        "https://*.youtube.com/*",
+        "https://www.youtube-nocookie.com/*"
+      ],
+      "js": [
+        "ortak.js",
+        "genel.js"
+      ],
+      "css": [
+        "stil.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://www.tiktok.com/*",
+        "https://www.deviantart.com/*",
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "sayfa.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ai-censor@yerel",
+      "strict_min_version": "128.0"
+    }
+  }
+}
