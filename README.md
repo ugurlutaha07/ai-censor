@@ -10,7 +10,7 @@ Yapay zeka ile yapılmış videoları ve görselleri gizler. Emin olmadığında
 
 <br>
 
-<a href="https://github.com/ugurlutaha07/ai-censor/releases/latest/download/AI-Censor.zip"><img src="https://img.shields.io/badge/%C3%9Ccretsiz_indir-111111?style=for-the-badge" alt="Ücretsiz indir" height="42"></a>
+<a href="https://github.com/ugurlutaha07/ai-censor/releases/latest/download/AI-Censor.zip"><img src="https://img.shields.io/badge/%C3%9CCRETS%C4%B0Z_%C4%B0ND%C4%B0R-111111?style=for-the-badge" alt="Ücretsiz indir" height="42"></a>
 
 ![Chrome, Edge, Brave, Opera](https://img.shields.io/badge/Chrome_%C2%B7_Edge_%C2%B7_Brave_%C2%B7_Opera-555555?style=flat-square) ![Hesap gerekmez](https://img.shields.io/badge/hesap-gerekmez-555555?style=flat-square)
 
@@ -18,7 +18,7 @@ Yapay zeka ile yapılmış videoları ve görselleri gizler. Emin olmadığında
 
 <br>
 
-<img src="resim/kapak.png" alt="YouTube aramasında uyarı konmuş bir video ve eklentinin gizlenenler listesi" width="860">
+<img src="resim/kapak.png" alt="YouTube araması ve eklentinin gizlenenler listesi" width="860">
 
 </div>
 
