@@ -18,7 +18,7 @@ Yapay zeka ile yapılmış videoları ve görselleri gizler. Emin olmadığında
 
 <br>
 
-<img src="resim/kapak.png" alt="YouTube araması ve eklentinin gizlenenler listesi" width="860">
+<img src="resim/tanitim.png" alt="YouTube araması ve eklentinin gizlenenler listesi" width="860">
 
 </div>
 
@@ -34,7 +34,7 @@ Chrome, Edge, Brave ve Opera'da aynı yol geçerli. Bilgisayar gerekir, telefond
 
 Bitti. Açık YouTube sayfalarını bir kez yenile.
 
-![Eklentiler sayfası](resim/kurulum.png)
+![Eklentiler sayfası](resim/eklentiler.png)
 
 **Güncelleme:** Eklenti kendiliğinden güncellenmez. Yeni zip'i indir, eski klasörün içindekilerle değiştir, eklentiler sayfasında yenile simgesine bas.
 
