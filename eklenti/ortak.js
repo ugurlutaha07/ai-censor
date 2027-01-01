@@ -8,7 +8,7 @@ const PARCA = /\b(ses|sesi|sesler|seslendirme|müzik|müziği|kapak|altyazı|dub
 const DEGIL = /\bno ai\b|without (any |using )?ai\b|not (made|generated|created) (by|with|using) ai|yapay zek[aâ] (kullanılma|değil)/i;
 const DERS = /\bi (made|created|tried|asked|used)\b|yaptı[mk]\b|denedi[mk]\b|best ai\b|\bhow (to|i)\b|tutorial|\bguide\b|\breview\b|\bvs\.?\b|\bnews\b|haber|from scratch|nedir|nasıl (yap|kullan|çalış)|dersi?\b|rehber|like a pro/i;
 
-// Eklentinin yapımcısının hesapları: hiçbir yerde işaretlenmez. Pencerede ve README'de açıkça yazar.
+// Eklentinin yapımcısının hesapları: hiçbir yerde işaretlenmez.
 const YAPIMCI = {
   youtube: ['@tilvikotr', '@tilviko'],
   sosyal: ['tilviko', 'tilvikotr'],        // Instagram, TikTok, Facebook, X, Threads

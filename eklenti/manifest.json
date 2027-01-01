@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AI Censor",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Yapay zeka ile üretilmiş video ve görselleri siler, emin olmadığında uyarır. Her şey bilgisayarında çalışır.",
   "icons": {
     "16": "simge/16.png",

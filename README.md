@@ -14,7 +14,7 @@ Yapay zeka ile yapılmış videoları ve görselleri gizler. Emin olmadığında
 
 ![Chrome, Edge, Brave, Opera](https://img.shields.io/badge/Chrome_%C2%B7_Edge_%C2%B7_Brave_%C2%B7_Opera-555555?style=flat-square) ![Hesap gerekmez](https://img.shields.io/badge/hesap-gerekmez-555555?style=flat-square)
 
-[Kurulum](#kurulum) &nbsp;·&nbsp; [Ne yapar](#ne-yapar) &nbsp;·&nbsp; [Neyi kaçırır](#neyi-kaçırır) &nbsp;·&nbsp; [Gizlilik](#gizlilik)
+[Kurulum](#kurulum) &nbsp;·&nbsp; [Ne yapar](#ne-yapar) &nbsp;·&nbsp; [Nasıl çalışır](#nasıl-çalışır) &nbsp;·&nbsp; [Gizlilik](#gizlilik)
 
 <br>
 
@@ -87,15 +87,50 @@ Hepsini gizle, yalnız uyar ya da dokunma. İstediğin kanala veya siteye izin v
 
 Üreticisi etiketlemediyse ve başka iz de yoksa içerik gözden kaçar. Bir videonun tamamı mı yapay zeka, eklenti bunu tahmin eder ve bazen yanılır. X desteği deneme aşamasında.
 
-## İzinli hesaplar
-
-Yapımcının hesapları (Bay Tilki, Mr. Fox) hiçbir zaman işaretlenmez. Listenin tamamı `eklenti/ortak.js` dosyasının başında. Sen de istediğin kanala veya siteye eklentinin penceresinden izin verebilirsin.
-
 ## Gizlilik
 
 Hesap istemez, geliştiriciye veri göndermez. Bir videonun etiketini öğrenmek için YouTube'a, bir görselin damgasını okumak için görselin sitesine istek gider. Ayarlar ve geçmiş yalnız tarayıcında durur.
 
 YouTube, Instagram, Facebook ve TikTok ile bağlantısı yoktur.
+
+## Nasıl çalışır
+
+Eklenti içeriğin yapay zeka olup olmadığını resme bakarak tahmin etmez. İçeriğin bıraktığı izleri okur: platformun etiketi, üreticinin açıklaması ve dosyanın içindeki üretim damgası.
+
+1. **Bulur.** Sayfadaki video, gönderi ve görselleri sen kaydırdıkça takip eder.
+2. **Okur.** Her içerik için aşağıdaki izlere bakar.
+3. **Karar verir.** İzlerin ne kadar güçlü olduğuna göre gizler, uyarı koyar ya da dokunmaz.
+4. **Kaydeder.** Sonucu listeye yazar, gizleneni oradan geri getirebilirsin.
+
+| Nerede | Neye bakar |
+|---|---|
+| YouTube, Shorts | YouTube'un "Bu içerik nasıl oluşturuldu?" etiketi, başlık, açıklama, kanalın önceki videoları |
+| TikTok | Videonun sayfa verisindeki yapay zeka etiketi, açıklama |
+| Instagram, Facebook | Gönderideki "AI içeriği" etiketi, açıklama |
+| DeviantArt | Çalışmanın sayfa verisindeki yapay zeka bilgisi |
+| Diğer siteler | Görsel dosyasındaki C2PA / IPTC damgası, Stable Diffusion, ComfyUI, NovelAI ve Midjourney izleri, görselin alt yazısı, bilinen üretim sunucuları |
+
+| Karar | Ne zaman | Varsayılan |
+|---|---|---|
+| Yapay zeka | Etiket var ve içeriğin tamamının üretildiğini gösteren ikinci bir iz var. Görselde tek başına tam üretim damgası yeter. | Gizler |
+| Yapay zeka etiketli | Etiket var, ne kadarının üretildiği belli değil | Uyarır |
+| Yapay zeka olabilir | Etiket yok, başka bir iz var | Uyarır |
+
+Instagram, Facebook ve TikTok'ta platformun etiketi tek başına gizlemeye yeter. Üç kararın karşılığını da Ayarlar'dan değiştirebilirsin.
+
+### Teknik veriler
+
+| | |
+|---|---|
+| Altyapı | Manifest V3, saf JavaScript, dış kütüphane yok |
+| Boyut | Zip 27 KB |
+| İzinler | `storage` ve ziyaret ettiğin sitelere erişim |
+| Aynı anda sorgu | YouTube için en çok 12 |
+| Görselden okunan | Önce ilk 256 KB, gerekirse son 96 KB. 120 pikselden küçük görsellere bakmaz. |
+| Hatırlama süresi | Etiketli video 60 gün, etiketsiz video 2 gün |
+| Geçmiş | Son 200 içerik, gizli sekmede kaydedilmez |
+
+**Deneme sonucu** (1.2 sürümü, YouTube): Sıradan aramalarda 545 sonuçtan 7'si gizlendi, 48'i uyarı aldı. Hepsinde YouTube'un kendi etiketi vardı. Yapay zeka aramalarında 189 sonuçtan 67'si gizlendi, 79'u uyarı aldı.
 
 <br>
 
